@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# IDE and local configuration
+.vscode/
+.idea/
+.env
+.env.*
+.streamlit/secrets.toml
+# Model weights and archives
+*.pth
+*.pt
+*.ckpt
+*.partial
+*.resume
+*.download
+*.zip
+# Local-only sample (source permission not confirmed)
+examples/test1.*
+**/test1_*
+**/web_test1_*
+# OS files
+.DS_Store
+Thumbs.db
