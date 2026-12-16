@@ -15,6 +15,14 @@ from PIL import Image, ImageOps
 
 from pipeline_v2 import FashionPipeline
 
+from ui_v2 import (
+    MODE_CN, STAGE_CN,
+    apply_theme, render_header,
+    render_legend, render_clothing_items,
+    render_color_palette, render_attribute,
+    render_timing_chart, render_cooperation
+)
+
 
 BASE = Path(__file__).resolve().parent
 
@@ -93,13 +101,8 @@ def export_zip(result):
     return buffer.getvalue()
 
 
-st.title("Fashion Vision V2.0")
-st.subheader("时尚图像服装检测与智能解析系统")
-
-st.caption(
-    "Faster R-CNN | DeepLabV3 | "
-    "SegFormer-B2 | CLIP | K-Means"
-)
+apply_theme()
+render_header()
 
 with st.sidebar:
 
@@ -107,11 +110,11 @@ with st.sidebar:
 
     if torch.cuda.is_available():
 
-        st.success("GPU acceleration enabled")
+        st.success("GPU加速已启用")
         st.caption(torch.cuda.get_device_name(0))
 
     else:
-        st.info("CPU inference")
+        st.info("当前使用CPU推理")
 
     mode_labels = {
         "adaptive": "场景感知自适应解析",
@@ -310,20 +313,36 @@ m1.metric(
     len(result["persons"])
 )
 
-m2.metric(
-    "服饰预测类别数",
-    len(result["clothing"])
+main_count = sum(
+    item["pixels"] >= 100
+    for item in result["clothing"]
 )
+
+m2.metric(
+    "主要服饰预测类别",
+    main_count
+)
+
+small_count = len(result["clothing"]) - main_count
 
 m3.metric(
     "实际解析模式",
-    result["parsing_info"]["mode"]
+    MODE_CN.get(
+        result["parsing_info"]["mode"],
+        result["parsing_info"]["mode"]
+    )
 )
 
 m4.metric(
     "分析耗时",
     f'{result["timings"]["total_ms"]:.1f} ms'
 )
+
+if small_count:
+    st.caption(
+        f"另有{small_count}种微小预测类别"
+        "（少于100像素），原始结果仍完整保留。"
+    )
 
 if result["timings"]["clip_loading_ms"] > 0:
 
@@ -412,6 +431,8 @@ with tabs[2]:
         use_container_width=True
     )
 
+    render_legend(result["clothing"])
+
     rows = []
 
     for item in result["clothing"]:
@@ -419,11 +440,12 @@ with tabs[2]:
         rows.append({
             "类别": item["name_cn"],
             "预测像素": item["pixels"],
-            "服饰区域占比": (
-                f'{item["clothing_ratio"]:.2%}'
-            ),
-            "全图占比": (
-                f'{item["image_ratio"]:.2%}'
+            "服饰区域占比": f'{item["clothing_ratio"]:.2%}',
+            "全图占比": f'{item["image_ratio"]:.2%}',
+            "区域类型": (
+                "主要预测区域"
+                if item["pixels"] >= 100
+                else "微小预测区域"
             )
         })
 
@@ -433,11 +455,12 @@ with tabs[2]:
         hide_index=True
     )
 
-    st.caption(
-        "同一类别的多个服装区域合并统计。"
-        "掩码颜色仅用于区分类别。"
-    )
+    render_clothing_items(image, result)
 
+    st.caption(
+        "掩码颜色仅用于区分类别，"
+        "不代表服装真实颜色。"
+    )
 
 with tabs[3]:
 
@@ -454,34 +477,21 @@ with tabs[3]:
 
         st.subheader(item["name_cn"])
 
-        columns = st.columns(len(palette))
+        render_color_palette(palette)
 
-        for column, color in zip(columns, palette):
-
-            with column:
-
-                st.image(
-                    Image.new(
-                        "RGB",
-                        (200, 80),
-                        tuple(color["rgb"])
-                    ),
-                    use_container_width=True
-                )
-
-                st.write(color["hex"])
-
-                st.caption(
-                    f'{color["ratio"]:.2%}'
-                )
+        st.divider()
 
     if not found:
         st.info("当前没有可展示的颜色分析结果。")
 
-
 with tabs[4]:
 
     found = False
+
+    st.caption(
+        "以下为候选文本相对匹配分数，"
+        "材质仅表示视觉外观推测。"
+    )
 
     for item in result["clothing"]:
 
@@ -495,55 +505,16 @@ with tabs[4]:
         st.subheader(item["name_cn"])
 
         for group, prediction in predictions.items():
-
-            with st.expander(
-                f'{group}: {prediction["top_label"]}',
-                expanded=True
-            ):
-
-                if prediction["status"] == "review":
-
-                    st.warning("候选属性存在歧义，建议复核")
-
-                else:
-
-                    st.caption("满足当前匹配分数阈值")
-
-                for candidate in prediction["candidates"]:
-
-                    st.write(
-                        candidate["label"],
-                        f'{candidate["score"]:.2%}'
-                    )
-
-                    st.progress(
-                        float(candidate["score"])
-                    )
+            render_attribute(group, prediction)
 
     if not found:
         st.info("当前没有可展示的属性预测结果。")
-
 
 with tabs[5]:
 
     st.subheader("人物检测与分割一致性")
 
-    st.dataframe(
-        result["persons"],
-        use_container_width=True
-    )
-
-    st.subheader("人物与配饰关联")
-
-    st.dataframe(
-        result["accessories"],
-        use_container_width=True
-    )
-
-    st.subheader("自适应解析信息")
-
-    st.json(result["parsing_info"])
-
+    render_cooperation(result)
 
 with tabs[6]:
 
@@ -551,9 +522,11 @@ with tabs[6]:
 
     timings = result["timings"]
 
+    render_timing_chart(timings)
+
     rows = [
         {
-            "阶段": key,
+            "阶段": STAGE_CN.get(key, key),
             "耗时(ms)": round(value, 3)
         }
         for key, value in timings.items()
