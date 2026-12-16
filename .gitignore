@@ -25,3 +25,9 @@ examples/test1.*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Training data and model weights
+datasets/
+checkpoints/
+*.pth
+*.pt
