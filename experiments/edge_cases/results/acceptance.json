@@ -1,0 +1,153 @@
+{
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "records": [
+    {
+      "test": "white.png",
+      "status": "PASSED",
+      "width": 640,
+      "height": 480,
+      "persons": 0,
+      "clothing_classes": 0,
+      "mode": "full",
+      "fallback_verified": true,
+      "elapsed_ms": 263.188,
+      "peak_mb": 1461.626
+    },
+    {
+      "test": "black.png",
+      "status": "PASSED",
+      "width": 640,
+      "height": 480,
+      "persons": 0,
+      "clothing_classes": 0,
+      "mode": "full",
+      "fallback_verified": true,
+      "elapsed_ms": 197.552,
+      "peak_mb": 1461.626
+    },
+    {
+      "test": "noise.png",
+      "status": "PASSED",
+      "width": 640,
+      "height": 480,
+      "persons": 0,
+      "clothing_classes": 0,
+      "mode": "full",
+      "fallback_verified": true,
+      "elapsed_ms": 196.492,
+      "peak_mb": 1461.626
+    },
+    {
+      "test": "tiny.png",
+      "status": "PASSED",
+      "width": 32,
+      "height": 32,
+      "persons": 0,
+      "clothing_classes": 2,
+      "mode": "full",
+      "fallback_verified": true,
+      "elapsed_ms": 224.149,
+      "peak_mb": 1461.626
+    },
+    {
+      "test": "large.jpg",
+      "status": "PASSED",
+      "width": 4096,
+      "height": 3072,
+      "persons": 1,
+      "clothing_classes": 4,
+      "mode": "roi",
+      "fallback_verified": null,
+      "elapsed_ms": 2209.201,
+      "peak_mb": 2126.747
+    },
+    {
+      "test": "grayscale.png",
+      "status": "PASSED",
+      "width": 960,
+      "height": 640,
+      "persons": 1,
+      "clothing_classes": 4,
+      "mode": "roi",
+      "fallback_verified": null,
+      "elapsed_ms": 519.559,
+      "peak_mb": 1467.27
+    },
+    {
+      "test": "transparent.png",
+      "status": "PASSED",
+      "width": 960,
+      "height": 640,
+      "persons": 1,
+      "clothing_classes": 5,
+      "mode": "roi",
+      "fallback_verified": null,
+      "elapsed_ms": 298.311,
+      "peak_mb": 1467.27
+    },
+    {
+      "test": "no_person.png",
+      "status": "PASSED",
+      "width": 450,
+      "height": 190,
+      "persons": 0,
+      "clothing_classes": 1,
+      "mode": "full",
+      "fallback_verified": true,
+      "elapsed_ms": 230.584,
+      "peak_mb": 1461.626
+    },
+    {
+      "test": "corrupted.jpg",
+      "status": "PASSED",
+      "error_type": "UnidentifiedImageError",
+      "rejected": true
+    },
+    {
+      "test": "normal_image_recovery",
+      "status": "PASSED",
+      "elapsed_ms": 294.224
+    },
+    {
+      "test": "PNG_export",
+      "status": "PASSED",
+      "bytes": 842466
+    },
+    {
+      "test": "JSON_export",
+      "status": "PASSED",
+      "fields": [
+        "detections",
+        "original_detection_count",
+        "removed_detections",
+        "persons",
+        "accessories",
+        "mask_metrics",
+        "clothing",
+        "parsing_info",
+        "timings",
+        "gpu_memory"
+      ]
+    },
+    {
+      "test": "ZIP_export",
+      "status": "PASSED",
+      "files": 8,
+      "png_files": 5,
+      "json_files": 1,
+      "npy_files": 2,
+      "members": [
+        "detection.png",
+        "segmentation.png",
+        "fusion.png",
+        "clothing_mask.png",
+        "clothing_overlay.png",
+        "report.json",
+        "segmentation_mask.npy",
+        "clothing_class_mask.npy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+﻿test,status,width,height,persons,clothing_classes,mode,fallback_verified,elapsed_ms,peak_mb,error_type,rejected,bytes,fields,files,png_files,json_files,npy_files,members
+white.png,PASSED,640,480,0,0,full,True,263.188,1461.626,,,,,,,,,
+black.png,PASSED,640,480,0,0,full,True,197.552,1461.626,,,,,,,,,
+noise.png,PASSED,640,480,0,0,full,True,196.492,1461.626,,,,,,,,,
+tiny.png,PASSED,32,32,0,2,full,True,224.149,1461.626,,,,,,,,,
+large.jpg,PASSED,4096,3072,1,4,roi,,2209.201,2126.747,,,,,,,,,
+grayscale.png,PASSED,960,640,1,4,roi,,519.559,1467.27,,,,,,,,,
+transparent.png,PASSED,960,640,1,5,roi,,298.311,1467.27,,,,,,,,,
+no_person.png,PASSED,450,190,0,1,full,True,230.584,1461.626,,,,,,,,,
+corrupted.jpg,PASSED,,,,,,,,,UnidentifiedImageError,True,,,,,,,
+normal_image_recovery,PASSED,,,,,,,294.224,,,,,,,,,,
+PNG_export,PASSED,,,,,,,,,,,842466,,,,,,
+JSON_export,PASSED,,,,,,,,,,,,"['detections', 'original_detection_count', 'removed_detections', 'persons', 'accessories', 'mask_metrics', 'clothing', 'parsing_info', 'timings', 'gpu_memory']",,,,,
+ZIP_export,PASSED,,,,,,,,,,,,,8,5,1,2,"['detection.png', 'segmentation.png', 'fusion.png', 'clothing_mask.png', 'clothing_overlay.png', 'report.json', 'segmentation_mask.npy', 'clothing_class_mask.npy']"

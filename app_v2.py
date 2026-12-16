@@ -220,7 +220,8 @@ else:
 
         except Exception as exc:
 
-            st.error(f"图片读取失败：{exc}")
+            print(f"Image loading error: {exc!r}")
+            st.error("图片读取失败：文件可能已损坏或格式不受支持，请重新上传有效图片。")
 
 
 if image is None:
@@ -286,7 +287,8 @@ if st.button(
 
     except Exception as exc:
 
-        st.error(f"分析失败：{exc}")
+        print(f"Inference error: {exc!r}")
+        st.error("分析失败：请尝试更换图片或降低图片分辨率。")
         st.stop()
 
 
