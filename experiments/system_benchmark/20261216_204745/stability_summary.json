@@ -1,0 +1,17 @@
+{
+  "planned_runs": 100,
+  "completed_attempts": 100,
+  "passed_runs": 100,
+  "failed_runs": 0,
+  "success_rate": 1.0,
+  "completion_rate": 1.0,
+  "baseline_allocated_mb": 1018.47216796875,
+  "final_allocated_mb": 1018.47216796875,
+  "allocated_change_mb": 0.0,
+  "baseline_reserved_mb": 1652.0,
+  "final_reserved_mb": 1652.0,
+  "maximum_peak_mb": 1475.361328125,
+  "mean_ms": 388.31860599893844,
+  "std_ms": 127.06682253609476,
+  "p95_ms": 591.9968749934924
+}

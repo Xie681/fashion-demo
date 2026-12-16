@@ -1,0 +1,20 @@
+{
+  "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:13:05) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch": "2.8.0+cu128",
+  "cuda": true,
+  "torch_cuda_version": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_total_mb": 8187.5,
+  "config": {
+    "threshold": 0.5,
+    "alpha": 0.45,
+    "max_rois": 3,
+    "enable_refinement": true,
+    "enable_colors": true,
+    "enable_attributes": true
+  },
+  "repeats": 10,
+  "ablation_repeats": 5,
+  "stability_runs": 100
+}
