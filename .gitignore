@@ -31,3 +31,21 @@ datasets/
 checkpoints/
 *.pth
 *.pt
+
+# V2.0 local artifacts
+*.bak
+*.safetensors
+pytorch_model.bin
+training/
+experiments/edge_cases/inputs/
+experiments/edge_cases/results/*.png
+experiments/clothing_preview/
+experiments/pipeline_v2/
+experiments/*_comparison/
+experiments/*_comparison_v1/
+experiments/*_comparison_v2/
+experiments/*_analysis/
+experiments/environment_before_segformer.txt
+
+# Generated export reports
+experiments/edge_cases/results/fashion_report.json
